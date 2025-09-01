@@ -37,6 +37,7 @@ type Module = {
   }
   
   type Clip = {
+    is_recording: boolean;
     name: string,
     color_index: string,
     is_playing: boolean,

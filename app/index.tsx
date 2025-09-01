@@ -20,11 +20,8 @@ export default function Index() {
   return (
     <View style={styles.container}>
       <View style={styles.moduleContainer}>
-        <ModuleDisplay modules={data.modules} activeModule={data.active_module.X} name={"X"} variationKnob={data.variation_knob} />
-        <ModuleDisplay modules={data.modules} activeModule={data.active_module.Y} name={"Y"} variationKnob={data.variation_knob} />
-        <View style={styles.tempoContainer}>
-          <Text style={styles.tempoText}>{Math.floor(data.tempo)}</Text>
-        </View>
+        <ModuleDisplay modules={data.modules} activeModule={data.active_module.X} name={"X"} variationKnob={data.variation_knob} xfade={(data.xfade + 1) * 50} tempo={data.tempo} />
+        {/* <ModuleDisplay modules={data.modules} activeModule={data.active_module.Y} name={"Y"} variationKnob={data.variation_knob} /> */}
       </View>
       <View style={styles.mainContainer}>
         <Fader value={(data.xfade + 1) * 50} />

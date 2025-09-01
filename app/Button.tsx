@@ -8,10 +8,11 @@ type ButtonProps = {
   text: string,
   animationType: AnimationType,
   value?: number | string | null,
-  highlight?: boolean
+  highlight?: boolean,
+  columns?: number
 }
 
-const Button = ({ bgColor, text, animationType, value, highlight }: ButtonProps) => {
+const Button = ({ bgColor, text, animationType, value, highlight, columns=1 }: ButtonProps) => {
 
   const getBackground = () => {
     if (animationType === 'BRIGHT') {
@@ -42,7 +43,8 @@ const Button = ({ bgColor, text, animationType, value, highlight }: ButtonProps)
     <View style={{
       ...styles.button,
       backgroundColor: bgColor,
-      borderColor: highlight ? 'red' : 'black'
+      borderColor: highlight ? 'red' : 'black',
+      flexBasis: `${100/columns}%`
     }}>
       <Text
         style={styles.buttonText}
@@ -98,8 +100,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: 'black',
     borderStyle: 'solid',
-    width: '25%',
-    minHeight: '50%',
+    // width: '12.5%',
+    flex: 1,
     backgroundColor: "rgb(50,50,50)",
     display: 'flex',
     justifyContent: 'center'

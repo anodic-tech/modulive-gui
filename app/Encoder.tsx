@@ -20,7 +20,7 @@ const styles = StyleSheet.create({
         borderWidth: 1,
         borderColor: 'black',
         borderStyle: 'solid',
-        width: '50%',
+        flexBasis: '25%',
         backgroundColor: "rgb(50,50,50)",
         display: 'flex',
         justifyContent: 'center'
